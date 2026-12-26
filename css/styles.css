@@ -1,0 +1,296 @@
+/*
+  Learn with Majed Abakr — styles.css
+  -----------------------------------
+  How to read this file:
+  1. Design tokens (colours, spacing) — change the whole site from here.
+  2. Base + layout helpers
+  3. Header / navigation
+  4. Hero, cards, buttons, sections
+  5. Lessons + lesson page
+  6. Footer, dark mode, responsive rules, accessibility
+*/
+
+/* 1) Design tokens ------------------------------------------------------- */
+:root {
+  --navy: #0f2a43;
+  --teal: #0e7c7b;
+  --gold: #c99a2c;
+  --coral: #e76f51;
+  --bg: #f7f9fb;
+  --surface: #ffffff;
+  --text: #17202a;
+  --muted: #5b6b7a;
+  --border: #dbe4ec;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(15, 42, 67, 0.10);
+  --max-width: 1120px;
+}
+
+html[data-theme="dark"] {
+  --bg: #0b1622;
+  --surface: #122334;
+  --text: #edf3f8;
+  --muted: #a9bccd;
+  --border: #24405a;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 2) Base + layout ------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--teal); }
+a:hover { text-decoration-thickness: 2px; }
+
+.container {
+  width: min(var(--max-width), 100% - 2rem);
+  margin-inline: auto;
+}
+
+.section { padding: 3.5rem 0; }
+.section__title { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.section__intro { margin: 0 0 1.75rem; color: var(--muted); max-width: 65ch; }
+
+/* Visible keyboard focus is an accessibility requirement, not decoration. */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+/* 3) Header / navigation ------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+}
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  color: #fff;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+.brand small { display: block; color: var(--muted); font-weight: 600; }
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav__links a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 650;
+}
+.nav__links a[aria-current="page"] { color: var(--teal); }
+
+.icon-button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.nav__toggle { display: none; }
+
+/* 4) Hero, cards, buttons ------------------------------------------------ */
+.hero { padding: 4rem 0 3rem; }
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.eyebrow {
+  color: var(--teal);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+.hero h1 {
+  margin: 0.4rem 0 1rem;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.08;
+}
+.hero p { color: var(--muted); font-size: 1.08rem; max-width: 62ch; }
+
+.hero__photo {
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 6px solid var(--surface);
+}
+
+.button-row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 750;
+  border: 2px solid var(--teal);
+}
+.button--secondary {
+  background: transparent;
+  color: var(--teal);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+}
+.card h3 { margin-top: 0; }
+.card p { color: var(--muted); }
+.card__tag {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gold) 22%, var(--surface));
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+/* 5) Lessons ------------------------------------------------------------- */
+.filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+.filter-button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.filter-button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.lesson-meta { color: var(--muted); font-size: 0.92rem; }
+.empty-state {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.video-frame {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius);
+  background: #000;
+}
+
+/* 6) Footer + responsive + motion --------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  color: var(--muted);
+  background: var(--surface);
+}
+.footer__grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .hero__grid, .grid, .grid--2, .grid--3 { grid-template-columns: 1fr; }
+  .hero { padding-top: 2.5rem; }
+
+  .nav__toggle { display: inline-block; }
+  .nav__links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 1rem;
+    right: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .nav__links.is-open { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

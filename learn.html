@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn | Learn with Majed Abakr</title>
+  <meta name="description" content="English, Dutch, programming, and software testing lessons by Majed Abakr.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/lessons.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Learn with Majed Abakr — home">
+        <span class="brand__mark" aria-hidden="true">MA</span>
+        <span>Learn with Majed Abakr<small>majedabakr.com</small></span>
+      </a>
+      <button class="icon-button nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav aria-label="Primary">
+        <ul class="nav__links" id="primary-nav" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="learn.html" aria-current="page">Learn</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><button class="icon-button" type="button" data-theme-toggle>Dark</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Lessons</p>
+        <h1 class="section__title">Learn step by step</h1>
+        <p class="section__intro">Choose a category. Each lesson will include a video, clear notes, and practice.</p>
+
+        <div class="filters" aria-label="Filter lessons by category">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="english" aria-pressed="false">English</button>
+          <button class="filter-button" type="button" data-filter="dutch" aria-pressed="false">Dutch</button>
+          <button class="filter-button" type="button" data-filter="programming" aria-pressed="false">Programming</button>
+          <button class="filter-button" type="button" data-filter="software-testing" aria-pressed="false">Software Testing</button>
+        </div>
+
+        <!-- Cards are rendered from data/lessons.json by js/lessons.js. -->
+        <div class="grid grid--2" data-lesson-list></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <p>© <span data-current-year>2026</span> Abdelmajed Abakr Adam. Learn with Majed Abakr.</p>
+      <p>
+        <a href="https://www.linkedin.com/in/majedcs/">LinkedIn</a> ·
+        <a href="https://github.com/majedCoder">GitHub</a> ·
+        <a href="contact.html">Contact</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

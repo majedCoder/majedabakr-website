@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn with Majed Abakr | English, Dutch, Programming & Software Testing</title>
+  <meta name="description" content="Learn English, Dutch, programming, and software testing step by step with Abdelmajed Abakr Adam, known as Mr. Majed.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/lessons.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Learn with Majed Abakr — home">
+        <span class="brand__mark" aria-hidden="true">MA</span>
+        <span>Learn with Majed Abakr<small>majedabakr.com</small></span>
+      </a>
+
+      <button class="icon-button nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Primary">
+        <ul class="nav__links" id="primary-nav" data-nav-links>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><button class="icon-button" type="button" data-theme-toggle>Dark</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: who this is for, what they can learn, one clear next action. -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <p class="eyebrow">Empowering people through education, communication, and technology</p>
+          <h1>Learn with Majed Abakr</h1>
+          <p>
+            English, Dutch, programming, and software testing — explained simply,
+            practised step by step, and built for real life.
+          </p>
+          <div class="button-row">
+            <a class="button" href="learn.html">Start learning</a>
+            <a class="button button--secondary" href="about.html">About Mr. Majed</a>
+          </div>
+        </div>
+        <img class="hero__photo" src="images/profile.jpg" alt="Portrait of Abdelmajed Abakr Adam" width="1254" height="1254">
+      </div>
+    </section>
+
+    <!-- Learning paths: the four content pillars of the brand. -->
+    <section class="section" aria-labelledby="paths-title">
+      <div class="container">
+        <h2 class="section__title" id="paths-title">Choose your learning path</h2>
+        <p class="section__intro">Start with one path. Small, consistent lessons beat trying to learn everything at once.</p>
+
+        <div class="grid">
+          <article class="card">
+            <span class="card__tag">English</span>
+            <h3>Speak with confidence</h3>
+            <p>Practical English for introductions, work, interviews, and everyday communication.</p>
+            <a href="learn.html">View English lessons</a>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">Dutch</span>
+            <h3>Learn Dutch with me</h3>
+            <p>Beginner Dutch on my honest journey from about A2 speaking toward B1.</p>
+            <a href="learn.html">View Dutch lessons</a>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">Programming</span>
+            <h3>Build strong basics</h3>
+            <p>Programming foundations explained with simple examples before advanced tools.</p>
+            <a href="learn.html">View programming lessons</a>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">Software Testing</span>
+            <h3>Think like a tester</h3>
+            <p>Manual testing, API testing with Postman, bug reports, and QA fundamentals.</p>
+            <a href="learn.html">View testing lessons</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest lessons are rendered from data/lessons.json by js/lessons.js. -->
+    <section class="section" aria-labelledby="latest-title">
+      <div class="container">
+        <h2 class="section__title" id="latest-title">Latest lessons</h2>
+        <p class="section__intro">The first lessons are being prepared. Each lesson will include the video, notes, and practice.</p>
+        <div class="grid grid--2" data-lesson-list data-limit="4"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="about-preview-title">
+      <div class="container">
+        <div class="card">
+          <h2 id="about-preview-title">About Mr. Majed</h2>
+          <p>
+            I am Abdelmajed Abakr Adam, known as Mr. Majed — a Computer Science graduate,
+            English Language Tutor, and software tester. I combine technology, education,
+            and communication to help people learn skills that open real opportunities.
+          </p>
+          <div class="button-row">
+            <a class="button" href="about.html">Read my story</a>
+            <a class="button button--secondary" href="assets/Abdelmajed-Abakr-Adam-CV.pdf" download>Download CV (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <p>© <span data-current-year>2026</span> Abdelmajed Abakr Adam. Learn with Majed Abakr.</p>
+      <p>
+        <a href="https://www.linkedin.com/in/majedcs/">LinkedIn</a> ·
+        <a href="https://github.com/majedCoder">GitHub</a> ·
+        <a href="contact.html">Contact</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
