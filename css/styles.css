@@ -106,15 +106,12 @@ a:hover { text-decoration-thickness: 2px; }
   font-weight: 800;
 }
 .brand__mark {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--navy), var(--teal));
-  color: #fff;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
+  object-fit: contain;
+  flex: 0 0 auto;
 }
 .brand small { display: block; color: var(--muted); font-weight: 600; }
 
