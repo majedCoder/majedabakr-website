@@ -167,9 +167,11 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Hero portrait: balanced size, never taller than the text beside it. */
 .hero__photo {
-  width: 100%;
-  max-width: 420px;
+  width: min(420px, 100%);
+  height: auto;
+  max-height: 420px;
   justify-self: center;
+  align-self: center;
   border-radius: 24px;
   box-shadow: var(--shadow);
   aspect-ratio: 1;
@@ -272,7 +274,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 860px) {
   .hero__grid, .grid, .grid--2, .grid--3 { grid-template-columns: 1fr; }
-  .hero__photo { max-width: 320px; }
+  .hero__photo { width: min(320px, 100%); max-height: 320px; }
   .hero { padding-top: 2.5rem; }
 
   .nav__toggle { display: inline-block; }
